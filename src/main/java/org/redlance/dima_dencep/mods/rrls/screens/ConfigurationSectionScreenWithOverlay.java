@@ -16,8 +16,7 @@ import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.resources.ReloadInstance;
-import net.minecraft.util.Mth;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
@@ -82,7 +81,7 @@ public class ConfigurationSectionScreenWithOverlay extends ConfigurationScreen.C
 
     @Override
     public float getActualProgress() {
-        return Mth.clamp(this.currentProgress, 0.0F, 1.0F);
+        return Math.clamp(this.currentProgress, 0.0F, 1.0F);
     }
 
     @Override

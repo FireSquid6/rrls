@@ -20,18 +20,15 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 @Mixin(value = LoadingOverlay.class, priority = 999)
 public abstract class LoadingOverlayMixin extends Overlay {
     @ModifyConstant(
-            method = "extractRenderState",
+            method = {"fadeOutAnim", "fadeInAnim"},
             constant = {
                     @Constant(
-                            floatValue = LoadingOverlay.FADE_OUT_TIME,
-                            ordinal = 0
+                            floatValue = LoadingOverlay.FADE_OUT_TIME
                     ),
                     @Constant(
-                            floatValue = LoadingOverlay.FADE_IN_TIME,
-                            ordinal = 0
+                            floatValue = LoadingOverlay.FADE_IN_TIME
                     )
-            },
-            require = 0
+            }
     )
     public float rrls$changeAnimationSpeed(float instance) {
         if (!rrls$getState().isRendering()) {

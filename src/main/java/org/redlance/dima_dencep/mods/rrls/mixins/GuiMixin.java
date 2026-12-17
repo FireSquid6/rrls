@@ -48,12 +48,11 @@ public class GuiMixin {
     public void rrls$miniRender(DeltaTracker deltaTracker, boolean shouldRenderLevel, boolean resourcesLoaded, CallbackInfo ci, @Local(ordinal = 0) GuiGraphicsExtractor graphics) {
         try {
             if (OverlayHelper.isRenderingState(this.overlay)) {
-                rrls$enableScissor(graphics, this.overlay, overlay -> overlay.extractRenderState(
-                        DummyGuiGraphics.INSTANCE, 0, 0, deltaTracker.getGameTimeDeltaTicks()
-                ));
+                rrls$enableScissor(graphics, this.overlay,
+                        overlay -> overlay.extractRenderState(DummyGuiGraphics.INSTANCE));
 
                 if (this.overlay != null && RrlsConfig.INSTANCE.miniRender())
-                    this.overlay.rrls$miniRender(graphics, deltaTracker.getGameTimeDeltaTicks());
+                    this.overlay.rrls$miniRender(graphics);
             }
 
         } catch (RuntimeException ex) {

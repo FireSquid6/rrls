@@ -10,9 +10,9 @@
 
 package org.redlance.dima_dencep.mods.rrls.fabric.config;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
 import net.fabricmc.loader.api.FabricLoader;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
 import org.redlance.dima_dencep.mods.rrls.Rrls;
 import org.redlance.dima_dencep.mods.rrls.config.impl.ForgeLikeConfigImpl;
 import org.redlance.dima_dencep.mods.rrls.screens.ConfigurationSectionScreenProxy;

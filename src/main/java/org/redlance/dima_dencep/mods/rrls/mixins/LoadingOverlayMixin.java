@@ -84,7 +84,7 @@ public abstract class LoadingOverlayMixin extends Overlay {
     }
 
     @Override
-    public void rrls$miniRender(GuiGraphicsExtractor graphics, float partialTick) {
+    public void rrls$miniRender(GuiGraphicsExtractor graphics) {
         int i = graphics.guiWidth();
         int j = graphics.guiHeight();
 
@@ -96,7 +96,8 @@ public abstract class LoadingOverlayMixin extends Overlay {
 
         } else if (fadeTime > -1L) {
             float f = (float)(Util.getMillis() - fadeTime) / RrlsConfig.INSTANCE.animationSpeed();
-            ease -= RrlsConfig.INSTANCE.easing().invoke(Mth.clamp(f, 0.0F, 1.0F), RrlsConfig.INSTANCE.easingArg());
+            float progress = Math.clamp(f, 0.0F, 1.0F);
+            ease -= RrlsConfig.INSTANCE.easing().invoke(progress, RrlsConfig.INSTANCE.easingArg());
         }
 
         if (ease <= 0.0F) this.rrls$isFinished = true;
@@ -128,7 +129,7 @@ public abstract class LoadingOverlayMixin extends Overlay {
                         mutable.withColor(RainbowUtils.rainbowColor(easeAlpha));
                     }
 
-                    rrls$textWidget.extractRenderState(graphics, 0, 0, partialTick);
+                    rrls$textWidget.extractRenderState(graphics);
                 }
             }
             case NONE -> {}
@@ -169,7 +170,7 @@ public abstract class LoadingOverlayMixin extends Overlay {
     }
 
     @WrapWithCondition(
-            method = "extractRenderState",
+            method = "update",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/Gui;setOverlay(Lnet/minecraft/client/gui/screens/Overlay;)V"

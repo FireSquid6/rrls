@@ -27,8 +27,7 @@
   ],
   "contact": {
     "homepage": "https://curseforge.com/minecraft/mc-mods/rrls",
-    "sources": "https://github.com/dima-dencep/rrls",
-    "issues": "https://github.com/dima-dencep/rrls/issues"
+    "sources": "https://github.com/FireSquid6/rrls/tree/port/26.4.1-fabric"
   },
   "license": "OSL-3.0",
   "icon": "icon.png",
@@ -38,12 +37,14 @@
       "org.redlance.dima_dencep.mods.rrls.fabric.RrlsFabric"
     ]
   },
+  "accessWidener": "rrls.classtweaker",
   "mixins": [
     "rrls.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
-    "minecraft": ">=${fabric_minecraft_version}"
+    "minecraft": "${minecraft_version}",
+    "java": ">=25"
   },
   "recommends": {
     "forgeconfigapiport": ">=${fcapip_version}"
@@ -63,7 +64,7 @@
       "links": {
         "modmenu.curseforge": "https://curseforge.com/minecraft/mc-mods/rrls",
         "modmenu.discord": "https://discord.gg/jdB5JYX7W7",
-        "modmenu.github_releases": "https://github.com/dima-dencep/rrls/releases",
+        "modmenu.github_releases": "https://github.com/FireSquid6/rrls/releases",
         "modmenu.modrinth": "https://modrinth.com/mod/rrls"
       }
     }

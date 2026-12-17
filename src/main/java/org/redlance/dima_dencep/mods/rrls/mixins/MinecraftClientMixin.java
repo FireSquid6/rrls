@@ -13,10 +13,7 @@ package org.redlance.dima_dencep.mods.rrls.mixins;
 import net.minecraft.client.GameLoadCookie;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.screens.GenericMessageScreen;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.util.thread.ReentrantBlockableEventLoop;
-import org.objectweb.asm.Opcodes;
 import org.redlance.dima_dencep.mods.rrls.RrlsConfig;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import org.redlance.dima_dencep.mods.rrls.config.DoubleLoad;
@@ -53,14 +50,6 @@ public abstract class MinecraftClientMixin extends ReentrantBlockableEventLoop<R
     @Shadow
     @Final
     public Gui gui;
-
-    @Shadow
-    @Final
-    public GameRenderer gameRenderer;
-
-    @Shadow
-    @Final
-    private TextureManager textureManager;
 
     public MinecraftClientMixin(String name, boolean propagatesCrashes) {
         super(name, propagatesCrashes);
@@ -196,30 +185,5 @@ public abstract class MinecraftClientMixin extends ReentrantBlockableEventLoop<R
     )
     public void rrls$removeTick(Minecraft instance, boolean renderLevel, Operation<Void> original) {
         if (!OverlayHelper.isRenderingState(this.gui.overlay)) original.call(instance, renderLevel);
-    }
-
-    @WrapWithCondition(
-            method = "<init>",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/GameRenderer;registerPanoramaTextures(Lnet/minecraft/client/renderer/texture/TextureManager;)V"
-            )
-    )
-    public boolean rrls$fixPanorama(GameRenderer instance, TextureManager textureManager) {
-        return !OverlayHelper.isCurrentRenderingState();
-    }
-
-    @Inject(
-            method = "<init>",
-            at = @At(
-                    value = "FIELD",
-                    target = "Lnet/minecraft/client/Minecraft;gameRenderer:Lnet/minecraft/client/renderer/GameRenderer;",
-                    opcode = Opcodes.PUTFIELD,
-                    shift = At.Shift.AFTER
-            )
-    )
-    public void rrls$fixPanorama(GameConfig gameConfig, CallbackInfo ci) {
-        if (!OverlayHelper.isCurrentRenderingState()) return;
-        this.gameRenderer.registerPanoramaTextures(this.textureManager);
     }
 }

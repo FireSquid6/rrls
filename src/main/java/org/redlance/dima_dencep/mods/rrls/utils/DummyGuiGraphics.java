@@ -12,7 +12,6 @@ package org.redlance.dima_dencep.mods.rrls.utils;
 
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.platform.cursor.CursorType;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import java.util.List;
@@ -22,6 +21,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.render.TextureSetup;
@@ -100,7 +100,7 @@ public class DummyGuiGraphics extends GuiGraphicsExtractor {
     }
 
     @Override
-    public void fill(RenderPipeline pipeline, int x0, int y0, int x1, int y1, int col) {
+    public void fill(GuiPipeline pipeline, int x0, int y0, int x1, int y1, int col) {
     }
 
     @Override
@@ -108,7 +108,7 @@ public class DummyGuiGraphics extends GuiGraphicsExtractor {
     }
 
     @Override
-    public void fill(RenderPipeline renderPipeline, TextureSetup textureSetup, int x0, int y0, int x1, int y1) {
+    public void fill(GuiPipeline renderPipeline, TextureSetup textureSetup, int x0, int y0, int x1, int y1) {
     }
 
     @Override
@@ -116,7 +116,7 @@ public class DummyGuiGraphics extends GuiGraphicsExtractor {
     }
 
     @Override
-    public void innerFill(RenderPipeline renderPipeline, TextureSetup textureSetup, int x0, int y0, int x1, int y1, int color1, Integer color2) {
+    public void innerFill(GuiPipeline renderPipeline, TextureSetup textureSetup, int x0, int y0, int x1, int y1, int color1, Integer color2) {
     }
 
     @Override
@@ -174,19 +174,19 @@ public class DummyGuiGraphics extends GuiGraphicsExtractor {
     }
 
     @Override
-    public void blit(RenderPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight, int color) {
+    public void blit(GuiPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight, int color) {
     }
 
     @Override
-    public void blit(RenderPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
+    public void blit(GuiPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
     }
 
     @Override
-    public void blit(RenderPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int srcWidth, int srcHeight, int textureWidth, int textureHeight) {
+    public void blit(GuiPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int srcWidth, int srcHeight, int textureWidth, int textureHeight) {
     }
 
     @Override
-    public void blit(RenderPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int srcWidth, int srcHeight, int textureWidth, int textureHeight, int color) {
+    public void blit(GuiPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int srcWidth, int srcHeight, int textureWidth, int textureHeight, int color) {
     }
 
     @Override
@@ -198,59 +198,59 @@ public class DummyGuiGraphics extends GuiGraphicsExtractor {
     }
 
     @Override
-    public void blitSprite(RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height) {
+    public void blitSprite(GuiPipeline renderPipeline, Identifier location, int x, int y, int width, int height) {
     }
 
     @Override
-    public void blitSprite(RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height, float alpha) {
+    public void blitSprite(GuiPipeline renderPipeline, Identifier location, int x, int y, int width, int height, float alpha) {
     }
 
     @Override
-    public void blitSprite(RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height, int color) {
+    public void blitSprite(GuiPipeline renderPipeline, Identifier location, int x, int y, int width, int height, int color) {
     }
 
     @Override
-    public void blitSprite(RenderPipeline renderPipeline, Identifier location, int spriteWidth, int spriteHeight, int textureX, int textureY, int x, int y, int width, int height) {
+    public void blitSprite(GuiPipeline renderPipeline, Identifier location, int spriteWidth, int spriteHeight, int textureX, int textureY, int x, int y, int width, int height) {
     }
 
     @Override
-    public void blitSprite(RenderPipeline renderPipeline, Identifier location, int spriteWidth, int spriteHeight, int textureX, int textureY, int x, int y, int width, int height, int color) {
+    public void blitSprite(GuiPipeline renderPipeline, Identifier location, int spriteWidth, int spriteHeight, int textureX, int textureY, int x, int y, int width, int height, int color) {
     }
 
     @Override
-    public void blitSprite(RenderPipeline renderPipeline, TextureAtlasSprite sprite, int x, int y, int width, int height) {
+    public void blitSprite(GuiPipeline renderPipeline, TextureAtlasSprite sprite, int x, int y, int width, int height) {
     }
 
     @Override
-    public void blitSprite(RenderPipeline renderPipeline, TextureAtlasSprite sprite, int x, int y, int width, int height, int color) {
+    public void blitSprite(GuiPipeline renderPipeline, TextureAtlasSprite sprite, int x, int y, int width, int height, int color) {
     }
 
     @Override
-    public void blitSprite(RenderPipeline renderPipeline, TextureAtlasSprite sprite, int spriteWidth, int spriteHeight, int textureX, int textureY, int x, int y, int width, int height, int color) {
+    public void blitSprite(GuiPipeline renderPipeline, TextureAtlasSprite sprite, int spriteWidth, int spriteHeight, int textureX, int textureY, int x, int y, int width, int height, int color) {
     }
 
     @Override
-    public void blitNineSlicedSprite(RenderPipeline renderPipeline, TextureAtlasSprite sprite, GuiSpriteScaling.NineSlice nineSlice, int x, int y, int width, int height, int color) {
+    public void blitNineSlicedSprite(GuiPipeline renderPipeline, TextureAtlasSprite sprite, GuiSpriteScaling.NineSlice nineSlice, int x, int y, int width, int height, int color) {
     }
 
     @Override
-    public void blitNineSliceInnerSegment(RenderPipeline renderPipeline, GuiSpriteScaling.NineSlice nineSlice, TextureAtlasSprite sprite, int x, int y, int width, int height, int textureX, int textureY, int textureWidth, int textureHeight, int spriteWidth, int spriteHeight, int color) {
+    public void blitNineSliceInnerSegment(GuiPipeline renderPipeline, GuiSpriteScaling.NineSlice nineSlice, TextureAtlasSprite sprite, int x, int y, int width, int height, int textureX, int textureY, int textureWidth, int textureHeight, int spriteWidth, int spriteHeight, int color) {
     }
 
     @Override
-    public void blitTiledSprite(RenderPipeline renderPipeline, TextureAtlasSprite sprite, int x, int y, int width, int height, int textureX, int textureY, int tileWidth, int tileHeight, int spriteWidth, int spriteHeight, int color) {
+    public void blitTiledSprite(GuiPipeline renderPipeline, TextureAtlasSprite sprite, int x, int y, int width, int height, int textureX, int textureY, int tileWidth, int tileHeight, int spriteWidth, int spriteHeight, int color) {
     }
 
     @Override
-    public void innerBlit(RenderPipeline renderPipeline, Identifier location, int x0, int x1, int y0, int y1, float u0, float u1, float v0, float v1, int color) {
+    public void innerBlit(GuiPipeline renderPipeline, Identifier location, int x0, int x1, int y0, int y1, float u0, float u1, float v0, float v1, int color) {
     }
 
     @Override
-    public void innerBlit(RenderPipeline pipeline, GpuTextureView textureView, GpuSampler sampler, int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color) {
+    public void innerBlit(GuiPipeline pipeline, GpuTextureView textureView, GpuSampler sampler, int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color) {
     }
 
     @Override
-    public void innerTiledBlit(RenderPipeline pipeline, GpuTextureView textureView, GpuSampler sampler, int tileWidth, int tileHeight, int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color) {
+    public void innerTiledBlit(GuiPipeline pipeline, GpuTextureView textureView, GpuSampler sampler, int tileWidth, int tileHeight, int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color) {
     }
 
     @Override
@@ -342,11 +342,15 @@ public class DummyGuiGraphics extends GuiGraphicsExtractor {
     }
 
     @Override
-    public void setTooltipForNextFrame(Font font, List<Component> texts, Optional<TooltipComponent> optionalImage, int xo, int yo, Identifier style, boolean extraSpaceAfterFirstLine) {
+    public void setTooltipForNextFrame(Font font, ItemStack item, ClientTooltipPositioner positioner, int xo, int yo) {
     }
 
     @Override
     public void setTooltipForNextFrame(Font font, List<FormattedCharSequence> tooltip, Optional<TooltipComponent> component, ClientTooltipPositioner positioner, int xo, int yo, boolean replaceExisting, Identifier style) {
+    }
+
+    @Override
+    public void setTooltipForNextFrame(Font font, List<FormattedCharSequence> tooltip, Optional<TooltipComponent> component, ClientTooltipPositioner positioner, int xo, int yo, boolean replaceExisting, Identifier style, int linesBeforeExtraSpace) {
     }
 
     @Override
@@ -382,11 +386,11 @@ public class DummyGuiGraphics extends GuiGraphicsExtractor {
     }
 
     @Override
-    public void setTooltipForNextFrameInternal(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, Identifier style, boolean replaceExisting, boolean extraSpaceAfterFirstLine) {
+    public void setTooltipForNextFrameInternal(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, Identifier style, boolean replaceExisting, int linesBeforeExtraSpace) {
     }
 
     @Override
-    public void tooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, Identifier style, boolean extraSpaceAfterFirstLine) {
+    public void tooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, Identifier style, int linesBeforeExtraSpace) {
     }
 
     @Override
@@ -394,7 +398,7 @@ public class DummyGuiGraphics extends GuiGraphicsExtractor {
     }
 
     @Override
-    public void extractDeferredElements(int mouseX, int mouseY, float a) {
+    public void extractDeferredElements() {
     }
 
     @Override
